@@ -143,8 +143,10 @@ async function fetchCandles() {
   return data.bars
     .filter(bar =>
       bar.isOpen === false &&
-      Number.isFinite(bar.close) &&
-      bar.close > 0 &&
+      Number.isFinite(bar.open) &&
+bar.open > 0 &&
+Number.isFinite(bar.close) &&
+bar.close > 0 &&
       !Number.isNaN(Date.parse(bar.openTime))
     )
     .sort((a, b) =>
